@@ -100,14 +100,15 @@ pub fn print_warnings(room: u32, pit: &[u32], bats: &[u32], wumpus: u32) {
 }
 
 /// Returns (player, pit, bats, wumpus), all in different rooms.
-pub fn place_hazards() -> (u32, u32, u32, u32) {
+pub fn place_hazards() -> (u32, [u32; 2], [u32; 2], u32) {
     let mut rng = rand::rng();
     loop {
-        let player = rng.random_range(1..=8);
-        let pit = rng.random_range(1..=8);
-        let bats = rng.random_range(1..=8);
-        let wumpus = rng.random_range(1..=8);
-        if player != pit && player != bats && player != wumpus && pit != bats && pit != wumpus && bats != wumpus {
+        let player = rng.random_range(1..=ROOM_COUNT);
+        let pit = [rng.random_range(1..=ROOM_COUNT), rng.random_range(1..=ROOM_COUNT)];
+        let bats = [rng.random_range(1..=ROOM_COUNT), rng.random_range(1..=ROOM_COUNT)];
+        let wumpus = rng.random_range(1..=ROOM_COUNT);
+	let total_list = [player, pit[0], pit[1], bats[0], bats[1], wumpus];
+        if all_distinct(&total_list) {
             return (player, pit, bats, wumpus);
         }
     }
