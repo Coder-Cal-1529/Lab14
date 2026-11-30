@@ -53,8 +53,17 @@ pub fn contains(values: &[u32], target: u32) -> bool {
 }
 
 // TODO: recursive. True if no value appears twice in `values`. Use `contains`.
-pub fn all_distinct(_values: &[u32]) -> bool {
-    todo!("Implement all_distinct")
+pub fn all_distinct(values: &[u32]) -> bool {
+    if values.len() ==0{ 
+	return true 
+    }else{
+	let values_slice: u32 = values[0];
+	if contains(&values[1..], values_slice){
+	    return false
+	}else{
+	    all_distinct(&values[1..])
+	}
+    }
 }
 
 // TODO: replace this `match` with a lookup in CAVE. It should return [u32; 3].
