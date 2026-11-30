@@ -69,16 +69,24 @@ contains(&[a, b, c], target)
 
 pub fn print_warnings(room: u32, pit: &[u32], bats: &[u32], wumpus: u32) {
     let [a, b, c] = exits(room);
-    for i in 0..=1{
+    let mut pit_check: bool= false;
+    let mut bat_check: bool= false;
+    for i in 0..2{
     	if contains(&[a, b, c], pit[i]) {
-            println!("You feel a draft.");
-    	}
+            pit_check = true;
+  	}
     	if contains(&[a, b, c], bats[i]) {
-            println!("You hear rustling.");
+	    bat_check = true;
     	}
-    	if contains(&[a, b, c], wumpus) {
-            println!("You smell a Wumpus.");
-   	}
+    }
+    if contains(&[a, b, c], wumpus) {
+       println!("You smell a Wumpus.");
+    }
+    if pit_check{
+	println!("You feel a draft");
+    }
+    if bat_check{
+	println!("You hear rustling");
     }
 }
 
