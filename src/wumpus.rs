@@ -148,7 +148,7 @@ fn read_exit(room: u32, prompt: &str) -> u32 {
 
 pub fn play() {
     let (mut player, pit, bats, mut wumpus) = place_hazards();
-    let mut arrows = 5;
+    let mut arrows = ARROWS;
     println!("You enter the cave with {arrows} arrows.");
     loop {
         println!();
