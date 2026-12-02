@@ -3,7 +3,7 @@
 // TODO (Lab 14): refactor this into a 20-room cave stored as a table, with two pits and
 // two bat rooms.
 // TODO: remove the next line once every item below is used.
-#![allow(dead_code)]
+
 
 use crate::input::{read_int, read_line_trimmed};
 use rand::RngExt;
@@ -233,6 +233,22 @@ mod tests {
         }
     }
 
+    #[test]
+    fn contains_finds_target_at_list_end() {
+	assert!(contains(&[54,6,8,12,4,3,9,2,3,7],7))
+    }
+
+    #[test]
+    fn all_distinct_no_list() {
+	assert!(all_distinct(&[]))
+}
+
+    #[test]
+    fn exits_match_given_values() {
+	let exit_match = [3,5,14];
+	let exit = exits(4);
+	assert!(exit_match == exit)
+}
     // TODO: at least three tests of your own:
     //   one for `contains` (include the empty list),
     //   one for `all_distinct` (a list with a repeat and a list without),
